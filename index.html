@@ -301,7 +301,7 @@ function result(back){
   <section class="acts"><button class="cta" id="share">친구에게 보내고 취향 비교하기</button><div class="two"><button class="sub" id="img">이미지 저장</button><button class="sub" id="keep">결과 링크 복사</button></div><p class="mute s" id="msg" role="status"></p><div id="out"></div></section>
   ${r.linked?"":`<section id="fb" style="padding-top:40px"></section>`}
   <section style="padding-top:34px"><h2>먼저 가 볼 만한 공연</h2><p class="go">${T.go}</p><p>${T.why}</p></section>
-  <section><h2>이어서 들어 볼 곡</h2><p class="mute" style="margin-bottom:16px">한 곡 안에서도 분위기는 계속 바뀌어요. 붉은 부분이 취향에 가까운 부분이에요.</p>${r.pick.map(id=>song(clipOf(id),why(clipOf(id),r.b))).join("")}${r.edge?song(clipOf(r.edge),"평소라면 고르지 않았을 곡이에요."):""}</section>
+  <section><h2>오늘 듣지 않은 추천곡</h2><p class="mute" style="margin-bottom:16px">${r.type==="all"?"오늘 테스트에는 안 나온 곡 가운데 멜로디가 귀에 잘 들어오는 곡을 골랐어요.":"오늘 테스트에는 안 나온 곡 가운데 내 답과 잘 맞는 곡을 골랐어요."} 한 곡 안에서도 분위기는 계속 바뀌니, 붉은 부분부터 들어 보세요.</p>${r.pick.map(id=>song(clipOf(id),why(clipOf(id),r.b))).join("")}${r.edge?song(clipOf(r.edge),"평소라면 고르지 않았을 곡이에요."):""}</section>
   ${T.foe?`<section><h2>정반대 취향</h2><div class="foe"><img src="${art(T.foe)}" alt="${esc(TYPES[T.foe].art)}" loading="lazy" style="object-position:${TYPES[T.foe].pos}"><div><h3>${TYPES[T.foe].name}</h3><p>${TYPES[T.foe].gloss}</p></div></div></section>`:""}
   <section><details><summary>오늘 들은 음악 다시 듣기</summary><div>${r.rows.slice().sort((a,b)=>b.like-a.like).map(x=>song(clipOf(x.clip),"내 답: "+LIKE[x.like-1])).join("")}</div></details>
   <details><summary>결과는 어떻게 정했나요?</summary><div><p>곡마다 고른 끌리는 정도를 내 평균과 견줬어요. 평균보다 더 끌린 곡에는 많고 덜 끌린 곡에는 적었던 느낌을 다섯 가지에서 찾고, 그중 가장 뚜렷한 하나로 타입을 정했어요.</p><p>점수나 정답이 아니라 오늘 들은 곡에서 나온 경향이에요. 다른 곡을 들으면 조금 달라질 수 있어요.</p></div></details>
