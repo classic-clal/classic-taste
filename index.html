@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131110">
+<title>클래식 취향 테스트</title>
+<meta name="claude:search" content="어두운 화면에서 클래식 음악 열두 곡을 조금씩 들으며 느낌을 고르면, 피아니시모, 녹턴, 왈츠 같은 음악 용어와 명화 한 점으로 나의 클래식 취향을 알려주는 테스트입니다. 어울리는 곡과 공연을 추천하고 친구와 취향이 얼마나 닮았는지 비교합니다. 성향 테스트, 심리 테스트, 음악 취향 퀴즈와 비슷합니다.">
+<meta name="description" content="음악 열두 곡을 조금씩 듣고 나면 나오는 나의 클래식 취향. 결과는 음악 용어 하나와 그림 한 점이에요.">
+<meta property="og:title" content="클래식 취향 테스트">
+<meta property="og:description" content="음악 열두 곡을 조금씩 듣고 나면 나오는 나의 클래식 취향. 결과는 음악 용어 하나와 그림 한 점이에요.">
+<meta property="og:image" content="https://classic-clal.github.io/classic-taste/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" href="font/text.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Pretendard(OFL)에서 이 사이트에 쓰는 글자만 뽑은 글꼴. 없는 글자는 기기 글꼴로 보여요 */
+@font-face{font-family:Site;font-weight:45 920;font-display:swap;src:url(font/text.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131110);--ink:light-dark(#161311,#f1ebe2);--mute:light-dark(#6d6560,#a59c93);--rule:light-dark(#dcd6d0,#38332f);--red:light-dark(#b3261a,#f0694f);--hall:#131110;--ivory:#f1ebe2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Site,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+body.hall{--bg:var(--hall);--ink:var(--ivory);--mute:#a59c93;--rule:#38332f;--red:#f0694f;color-scheme:dark}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+p{margin:0}svg,img{display:block}
+.w{max-width:560px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right));width:100%}
+.mute{color:var(--mute)}.s{font-size:15px;line-height:1.55}
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border-radius:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cta{display:block;width:100%;min-height:58px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;padding:12px 20px}
+.cta:disabled{background:none;color:var(--mute);box-shadow:inset 0 0 0 1px var(--rule);cursor:default}
+.sub:disabled{border-color:var(--rule);color:var(--mute);cursor:default}
+.sub{display:block;width:100%;min-height:54px;border:1px solid var(--ink);background:none;font-weight:500;padding:10px 20px}
+a{color:inherit;text-underline-offset:3px}
+/* 첫 화면 */
+.front{display:grid;grid-template-rows:minmax(110px,1fr) auto auto;grid-template-areas:"pic" "lead" "rest"}
+.front>img{grid-area:pic;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 38%}
+.front .w{width:100%}.lead1{grid-area:lead;padding-top:24px}.rest{grid-area:rest;padding-bottom:34px}
+@media(max-width:899px) and (min-height:561px),(orientation:portrait) and (max-width:899px){.front{grid-template-rows:calc(100svh - var(--lead,54svh)) auto auto}.front>img{min-height:110px;max-height:52svh}}
+.front h1{font-size:clamp(36px,10.4vw,56px);line-height:1.12;margin-bottom:12px}
+.front .cta{margin:22px 0 14px}
+.slits{display:flex;height:74px;gap:2px;margin-top:18px}.slits+p{margin-bottom:26px}.slits i{flex:1;background-size:cover}
+@media(min-width:900px){.front{grid-template:"pic lead" minmax(56svh,auto) "pic rest" auto/1.15fr 1fr;min-height:100svh}.front>img{height:100svh;position:sticky;top:0}.front .w{padding-inline:56px;max-width:620px;margin:0}.lead1{align-self:end}}
+/* 듣는 화면 */
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:56px;font-variant-numeric:tabular-nums;font-weight:500}
+.bar button{border:0;background:none;min-height:44px;padding:0 0 0 20px;color:var(--mute)}
+.ticks{display:flex;gap:4px}.ticks i{flex:1;height:2px;background:var(--rule)}.ticks .on{background:var(--ink)}
+.stage{min-height:100svh;display:flex;flex-direction:column;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.str{flex:1 1 0;min-height:0;max-height:240px;margin:10px 0 16px}.str svg{width:100%;height:100%}
+.stage .ask{margin-top:auto}.stage .q+.cta{margin-top:24px}.stay2{position:sticky;bottom:max(8px,env(safe-area-inset-bottom))}
+.ask h2{font-size:25px;margin-bottom:14px}
+.ask.in{animation:f .28s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.op{border-bottom:1px solid var(--rule)}
+.op button{display:block;width:100%;min-height:55px;text-align:left;border:0;border-top:1px solid var(--rule);background:none;padding:10px 14px;font-size:18px;transition:background .12s,color .12s}
+.op.c2{display:grid;grid-template-columns:1fr 1fr}.op.c2 button:nth-child(odd){border-right:1px solid var(--rule)}.op.c2 button:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+.op button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+@media(hover:hover){.op button:not([aria-pressed=true]):hover{background:#ffffff14}}
+.back[disabled]{visibility:hidden}.back{border:0;background:none;color:var(--mute);min-height:48px;min-width:64px;text-align:left;padding:0 14px 0 0;font-size:16px}
+.heard h2{font-size:27px;margin:2px 0 18px}.heard .fact{margin:16px 0 26px}
+.flow{width:100%;height:46px;overflow:visible}.flow path{fill:var(--rule)}.flow .me{fill:var(--red)}
+.cap{font-size:15px;color:var(--mute);margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.2em),1fr));gap:10px}
+.stay{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 14px);padding:14px 0 max(4px,env(safe-area-inset-bottom));margin-top:-14px}
+#pp.off{color:var(--red);font-weight:600}
+.dim{min-height:100svh;display:grid;place-content:center;text-align:center;padding:24px}
+.dim h2{font-size:24px;font-weight:500;animation:f 1s ease-out}
+/* 결과 */
+figure{margin:0}.pic{width:100%;height:auto;min-height:96vw;max-height:74svh;object-fit:cover}
+figcaption{font-size:14px;line-height:1.5;color:var(--mute);padding-top:9px}
+.name{padding-top:26px}.name h1{font-size:clamp(46px,14.5vw,78px);line-height:1.05;letter-spacing:-.05em}
+.name .lead{font-size:21px;font-weight:600;line-height:1.45;letter-spacing:-.025em;margin-bottom:12px;text-wrap:pretty}.name .g{font-size:20px;margin:8px 0 20px}.name .g i{font-style:normal;color:var(--mute);margin-right:10px}
+section{padding-top:54px}section>h2{font-size:23px;margin-bottom:16px}
+.ax{display:grid;gap:20px}.ax div{display:grid;grid-template-columns:1fr 1fr;font-size:16px;color:var(--mute)}.ax span:nth-child(2){text-align:right}.ax b{font-weight:600;color:var(--ink)}
+.ax u{grid-column:1/-1;position:relative;height:18px;text-decoration:none;background:linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.ax u::before{content:"";position:absolute;left:50%;top:5px;height:8px;width:1px;background:var(--mute)}
+.ax s{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--red)}.ax s.fr{background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink)}
+.go{font-size:26px;font-weight:700;letter-spacing:-.035em;line-height:1.3;margin-bottom:6px}
+.song{display:block;padding:18px 0 20px;border-top:1px solid var(--rule);text-decoration:none}
+.song b{display:block;font-size:18px;font-weight:600;line-height:1.4}.song .flow{height:34px;margin:12px 0 4px}
+.song p{font-size:15px;color:var(--mute);line-height:1.5}.song em{font-style:normal;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-block;margin-top:10px}
+@media(hover:hover){.song:hover b{color:var(--red)}}
+.big{font-size:clamp(64px,20vw,104px);font-weight:700;letter-spacing:-.06em;line-height:1}
+.all{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;font-size:15px}.all img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:6px}.all .mine{font-weight:700;color:var(--red)}
+.foe{display:grid;grid-template-columns:42% 1fr;gap:18px;align-items:end}.foe img{width:100%;aspect-ratio:4/5;object-fit:cover}.foe h3{font-size:25px}
+.note{border-bottom:1px solid var(--rule);padding:12px 0;font-size:15px;color:var(--mute)}details dl{margin:0;font-size:15px;line-height:1.55}dt{font-weight:600;margin-top:12px}dd{margin:0;color:var(--mute)}
+details{border-top:1px solid var(--rule)}summary{list-style:none;display:flex;justify-content:space-between;cursor:pointer;min-height:54px;padding:14px 0;font-weight:500}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mute);font-weight:400}[open]>summary::after{content:"\2212"}details>div{padding-bottom:20px}
+.cr p{font-size:13px;color:var(--mute);padding:2px 0;line-height:1.5}
+.acts{display:grid;gap:10px}#out img{width:100%;margin-top:14px}
+.foot{padding:44px 0 60px}
+@media(min-width:900px){.res{display:grid;grid-template-columns:1.1fr 1fr;align-items:start}.res figure{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.res .pic{flex:1;height:auto;min-height:0;max-height:none}.res figcaption{padding:10px 20px 14px!important;margin:0}.res .w{padding-inline:48px;max-width:640px}}
+/* 휴대폰을 가로로 눕혔을 때: 왼쪽은 현과 질문, 오른쪽은 답 */
+@media(orientation:landscape) and (max-height:560px){
+.front{grid-template:"pic lead" auto "pic rest" auto/42% 1fr}.front>img{height:100svh;position:sticky;top:0}.front .w{max-width:none}.lead1{padding-top:18px}.rest{padding-bottom:18px}.front h1{font-size:32px;margin-bottom:8px}.front h1 br{display:none}.front .cta{margin:14px 0 10px;min-height:50px}.slits{height:46px;margin-top:14px}
+.stage{display:grid;grid-template:auto 1fr/44% 1fr;padding-bottom:max(8px,env(safe-area-inset-bottom))}.stage>.top{grid-column:1/-1;max-width:none}.stage .str{grid-area:2/1;align-self:start;max-height:none;height:min(38svh,130px);margin:8px 0 0}
+.stage .ask{grid-column:1/-1;grid-row:2;max-width:none;display:grid;grid-template-columns:44% 1fr;column-gap:24px;align-items:end;margin:0}.stage .ask>.q{align-self:start;padding-top:calc(min(38svh,130px) + 24px)}.stage .ask.end>.q,.stage .ask>.heard{padding-top:10px}.stage:has(.heard) .str{visibility:hidden}.end .mute{margin:4px 0 0!important}.stage .heard .fact{margin:10px 0 0}.stage .q+.cta{margin:0}.end .cta{margin-top:8px!important}.stage .ask h2{font-size:20px;margin:0}.heard h2{margin:2px 0 10px!important}.ask .cap,.ask .fact,.ask .q p{font-size:15px;line-height:1.45}
+.bar{min-height:42px}.op button{min-height:44px;padding-block:5px;font-size:16px}.back{min-height:36px}.stage .cta{min-height:50px}.heard .flow{height:38px}.end .op.c2 button{min-height:36px}.end .op button{min-height:38px}
+.res{display:grid;grid-template-columns:40% 1fr;align-items:start}.res figure{position:sticky;top:0;height:100svh;display:flex;flex-direction:column}.res .pic{flex:1;min-height:0;max-height:none}.res figcaption{margin:0;font-size:13px;padding-block:6px 8px}.res>.w{max-width:none}.name{padding-top:14px}.name h1{font-size:44px}section{padding-top:38px}}
+@media(max-height:600px) and (orientation:portrait){.op button{min-height:48px}.ask h2{font-size:22px;margin-bottom:10px}.bar{min-height:48px}.cta{min-height:52px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="hall">
+<div id="app"><div class="w" style="padding-top:60px"><h1>클래식 취향 테스트</h1><p>불러오는 중이에요.</p></div></div>
+<script src="config.js"></script><script src="data.js"></script><script src="means.js"></script><script src="types.js"></script>
+<script>
+{
+const CFG=window.CONFIG||{}, CLIPS=window.CLIPS, FLOW=window.FLOW, TYPES=window.TYPES, MEANS=window.MEANS||{}, V="2027-01-01", TEST=!CFG.endpoint;
+const AX=[
+ {id:"energy",q:"지금 이 곡, 얼마나 격렬한가요?",a:["아주 잔잔해요","잔잔한 편이에요","중간이에요","격렬한 편이에요","아주 격렬해요"],lo:"잔잔한",hi:"격렬한"},
+ {id:"bright",q:"지금 이 곡, 어떤 분위기인가요?",a:["아주 어두워요","어두운 편이에요","중간이에요","밝은 편이에요","아주 밝아요"],lo:"어두운",hi:"밝은"},
+ {id:"melody",q:"멜로디를 따라 흥얼거릴 수 있을 것 같나요?",a:["전혀 못 하겠어요","어려워요","반반이에요","할 만해요","바로 할 수 있어요"],lo:"소리의 결이 중심인",hi:"멜로디가 또렷한"},
+ {id:"pulse",q:"박자에 맞춰 손뼉을 칠 수 있을 것 같나요?",a:["전혀 못 치겠어요","어려워요","반반이에요","칠 만해요","바로 칠 수 있어요"],lo:"자유롭게 흐르는",hi:"박자가 또렷한"},
+ {id:"complex",q:"소리가 얼마나 복잡하게 들리나요?",a:["아주 단순해요","단순한 편이에요","중간이에요","복잡한 편이에요","아주 복잡해요"],lo:"단순한",hi:"여러 소리가 얽힌"}];
+const LIKE=["전혀 안 끌려요","별로예요","그냥 그래요","좋아요","아주 좋아요"];
+// 한 곡에 두 축. 열두 곡 기준 에너지 3, 밝기 5, 선율 5, 박 5, 복잡도 6번
+const PAIRS=[[0,1],[2,4],[1,3],[3,4],[1,2],[0,4],[2,3],[1,4],[0,3],[2,4],[1,2],[3,4]];
+const ENDQ=[["wish","가 보고 싶은 공연을 골라 주세요.",["교향곡","협주곡","실내악","독주회","가곡","오페라","발레","합창","현대음악","아직 몰라요"]],
+ ["concert","클래식 공연에 가 본 적이 있나요?",["아직 없어요","한두 번 가 봤어요","여러 번 가 봤어요"]],
+ ["freq","평소에 클래식을 얼마나 들으세요?",["거의 안 들어요","한 달에 몇 번","일주일에 몇 번","거의 매일"]],
+ ["age","나이대를 알려 주세요.",["10대(14세 이상)","20대","30대","40대","50대","60대","70대 이상","말하고 싶지 않아요"]]];
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clipOf=id=>CLIPS.find(c=>c.id===id), piece=c=>c.composer+c.title, yt=c=>`https://www.youtube.com/watch?v=${c.yt}`, art=k=>`art/${k}.jpg`;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches, SETS=["A","B","C","D"];
+let S=get("cct_now"); if(S&&S.v!==V)S=null;
+let D=get("cct_done"); if(D&&D.v!==V)D=null;
+const save=()=>set("cct_now",S);
+
+/* 저장: 보내지 못한 응답은 브라우저에 남겨 두었다가 다시 보내요 */
+let Q=get("cct_q")||[], busy=false, tries=0;
+function send(kind,rows){if(TEST)return;Q.push({v:V,pid:S.pid,set:S.set,round:S.round+(S.again?10:0),kind,rows});set("cct_q",Q);flush()}
+async function flush(){
+  if(busy||!Q.length||TEST)return; busy=true;
+  try{const r=await fetch(CFG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Q[0]),keepalive:true});
+    const t=await r.text(); if(t!=="ok"&&t!=="bad")throw 0; Q.shift();set("cct_q",Q);busy=false;tries=0;flush();
+  }catch(e){busy=false;if(++tries<7)setTimeout(flush,4000*2**tries)}
+}
+
+/* 소리: 다음 대목을 미리 받아 두고, 누르는 순간 바로 틀어요 */
+const au=new Audio(); au.loop=true; const blobs={};
+const load=id=>blobs[id]||fetch(`audio/${id}.mp3`).then(r=>r.ok?r.blob():0).then(b=>{if(b)blobs[id]=URL.createObjectURL(b)}).catch(()=>{});
+const start=id=>{au.src=blobs[id]||`audio/${id}.mp3`;return au.play()};
+const label=b=>{const w=au.paused?"재생":au.readyState<3?"불러오는 중":"멈춤";b.textContent=w;b.classList.toggle("off",au.paused)};
+const quiet=()=>{au.pause();au.onplay=au.onpause=au.onwaiting=au.onplaying=au.oncanplay=au.ontimeupdate=null};
+
+/* 네 현: 흔들지 않고, 그 음역의 소리가 커질 때만 제자리에서 부풀어요 */
+const Y=[24,58,92,126];
+const STR=`<div class="str"><svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">${Y.map((y,i)=>`<path class="hz" fill="#f1ebe2" fill-opacity=".3"/><path d="M0 ${y}H1000" stroke="#f1ebe2" stroke-width="${[3.4,2.6,1.8,1.2][i]}" vector-effect="non-scaling-stroke"/>`).join("")}</svg></div>`;
+let raf=0;
+function strings(c){
+  cancelAnimationFrame(raf); const P=[...app.querySelectorAll(".hz")], now=[0,0,0,0]; let last=0; if(still)return;
+  const go=t=>{if(!P[0]?.isConnected)return;raf=requestAnimationFrame(go);if(t-last<32)return;last=t;
+    const x=au.currentTime*5,k=Math.floor(x),f=x-k;
+    P.forEach((p,i)=>{const w=c.wave?.[i],a=w?+(w[k]||0):4,b=w?+(w[k+1]||0):4,v=au.paused?0:(a+(b-a)*f)/9;now[i]+=(v-now[i])*.3;const h=now[i]*17;p.setAttribute("d",`M0 ${Y[i]}Q500 ${Y[i]-h} 1000 ${Y[i]}Q500 ${Y[i]+h} 0 ${Y[i]}Z`)})};
+  raf=requestAnimationFrame(go);
+}
+/* 곡 전체의 소리 크기 흐름과, 들은 25초의 자리 */
+let nid=0;
+function flow(c){
+  const F=FLOW[c.rec], n=F.v.length, id="k"+nid++, h=v=>1+v/99*21, up=F.v.map((v,i)=>`${i?"L":"M"}${i} ${(23-h(v)).toFixed(1)}`).join(""), dn=F.v.map((v,i)=>`L${n-1-i} ${(23+h(F.v[n-1-i])).toFixed(1)}`).join(""), x=c.at/F.len*(n-1), w=Math.max(2.5,25/F.len*(n-1));
+  return `<svg class="flow" viewBox="0 0 ${n-1} 46" preserveAspectRatio="none" role="img" aria-label="곡 전체의 소리 크기 흐름과 들은 자리"><clipPath id="${id}"><path d="M${x.toFixed(1)} 0h${w.toFixed(1)}v46h-${w.toFixed(1)}Z"/></clipPath><path d="${up}${dn}Z"/><path class="me" clip-path="url(#${id})" d="${up}${dn}Z"/></svg>`;
+}
+const mm=s=>{const m=Math.floor(s/60),r=Math.round(s%60);return (m?m+"분":"")+(r||!m?(m?" ":"")+r+"초":"")};
+const where=c=>{const f=c.at/FLOW[c.rec].len;return f<.05?"맨 앞":f<.35?"앞쪽":f<.65?"가운데":"뒤쪽"};
+
+let turned=-999;
+const show=(h,hall)=>{document.body.classList.toggle("hall",!!hall);app.innerHTML=h;scrollTo(0,0);turned=performance.now()};
+const lic=l=>{const m=/^CC (BY(?:-SA)?) (\d\.\d)$/.exec(l),u=l==="CC0"?"publicdomain/zero/1.0/":m?`licenses/${m[1].toLowerCase()}/${m[2]}/`:"";return u?`<a href="https://creativecommons.org/${u}" target="_blank" rel="noopener">${l}</a>`:esc(l)};
+const credits=()=>`<details class="cr"><summary>음원과 그림 출처</summary><div><p>음원은 25초 이하로 자르고 음량과 잡음을 다듬었어요. CC BY-SA 음원의 발췌는 같은 조건으로 다시 쓸 수 있어요. 그림은 모두 저작권이 끝난 작품이고, 위키미디어 공용에서 받았어요.</p>${CLIPS.filter((c,i)=>CLIPS.findIndex(d=>d.rec===c.rec)===i).map(c=>`<p>${esc(c.composer)}, ${esc(c.title)}: ${esc(c.credit)}, ${lic(c.license)}, <a href="${esc(c.source)}" target="_blank" rel="noopener">출처</a></p>`).join("")}<p>소리 맞추기 화면에는 모차르트 현악 4중주 19번 1악장의 뒷부분을 썼어요.</p>${Object.values(TYPES).map(t=>`<p>${esc(t.art)}, <a href="${esc(t.src)}" target="_blank" rel="noopener">출처</a></p>`).join("")}<p>에드가르 드가, 「오페라 극장의 오케스트라」, 1870년경, <a href="https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Orchestra_at_the_Opera_-_Google_Art_Project.jpg" target="_blank" rel="noopener">출처</a></p></div></details>`;
+
+const privacy=()=>`<details><summary>답을 어떻게 쓰나요?</summary><div><dl><dt>모으는 것</dt><dd>고른 답, 곡마다 들은 시간과 답하는 데 걸린 시간, 결과에 대한 의견, 공연 경험, 듣는 빈도, 나이대, 휴대폰인지 여부, 참여한 시각. 무작위로 만든 참여 번호를 붙여요.</dd><dt>묻지 않는 것</dt><dd>이름, 연락처, 계정. 받는 자료에 IP 주소도 들어 있지 않아요. 다만 사이트를 띄워 주는 GitHub는 보안을 위해 접속 IP를 따로 기록해요.</dd><dt>쓰는 곳</dt><dd>클래식 공연 추천 서비스를 만들고 고치는 데 써요. 이 서비스는 나중에 유료가 될 수도 있어요. 여러 사람의 답을 합친 통계는 공개할 수 있어요.</dd><dt>보관</dt><dd>구글 스프레드시트에 ${esc(CFG.keep||"3년")} 동안 두고 지워요. 누구의 답인지 알 수 없게 여러 사람을 합친 평균값은 그 뒤에도 써요.</dd><dt>그만두고 싶을 때</dt><dd>참여하지 않아도 불이익은 없고, 중간에 창을 닫아도 돼요. 이미 보낸 답은 결과 화면 맨 아래의 참여 번호를 알려 주면 지울게요.</dd><dt>문의</dt><dd>${CFG.contact?(CFG.contact.includes("@")?`<a href="mailto:${esc(CFG.contact)}">${esc(CFG.contact)}</a>`:esc(CFG.contact)):"공개 전에 연락처를 넣을 자리예요."}</dd></dl></div></details>`;
+
+/* 친구 링크: #f-b1-53719 처럼 결과와 다섯 자리 숫자에 취향을 담아요 */
+const code=b=>b.map(x=>Math.max(0,Math.min(8,Math.round(x/.2)+4))).join(""), decode=s=>[...s].map(d=>(d-4)*.2);
+const friend=()=>{const m=/^#f-(all|[ebmpc][01])-([0-8]{5})$/.exec(location.hash);return m?{t:m[1],b:decode(m[2])}:null};
+/* 내 결과 링크: #r-묶음-답들. 곡마다 번호 두 자리 + 끌린 정도와 들어 봤는지 한 자리만 담고, 다른 정보는 넣지 않아요 */
+const pack=r=>"#r-"+r.sets.join("")+"-"+r.rows.map(x=>x.clip.slice(1)+((x.like-1)*2+(x.known?1:0))).join("");
+const unpack=()=>{const m=/^#r-([A-D]{1,4})-((?:\d{3}){8,48})$/.exec(location.hash);if(!m)return null;
+  const rows=m[2].match(/.{3}/g).map(t=>({clip:"c"+t.slice(0,2),like:(+t[2]>>1)+1,known:+t[2]&1}));return rows.every(r=>clipOf(r.clip))?{v:V,...profile(rows),rows,me:null,pid:uid(),fr:null,sets:[...m[1]],linked:1}:null};
+const typeOf=b=>{const o=b.map((x,i)=>[i,x]).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1]))[0];return Math.abs(o[1])<.27?"all":["e","b","m","p","c"][o[0]]+(o[1]>0?1:0)};
+
+function home(){
+  const mineBack=unpack(); if(mineBack){try{history.replaceState(null,"",location.href.split("#")[0])}catch(e){} if(!D||pack(D)!==pack(mineBack)){const keep=D;D=mineBack;if(!keep)set("cct_done",D)}return result(1)}
+  const mid=S&&S.i<S.seq.length, fr=friend(), ft=fr&&TYPES[fr.t];
+  if(D&&!mid)return result(1);
+  show(`<div class="front"><img src="${ft?art(fr.t):"art/home.jpg"}" alt="${ft?esc(ft.art):"오케스트라 단원들이 연주하는 그림"}" ${ft?`style="object-position:${ft.pos}"`:""}><div class="w lead1"><h1>${ft?`친구의 취향은 <br>${ft.name}`:"클래식 <br>취향 테스트"}</h1>
+  <p>${ft?`음악 열두 곡을 조금씩 들으면 내 취향이 나오고, 친구와 얼마나 닮았는지도 알 수 있어요.`:"음악 열두 곡을 조금씩 듣고 끌리는 정도와 느낌을 고르세요. 클래식을 몰라도 괜찮아요. 5분이면 끝나요."}</p>
+  <button class="cta" id="go">${mid?`이어서 하기 (${S.i+1}번째)`:"동의하고 시작하기"}</button>
+  </div><div class="w rest"><p class="mute s">만 14세 이상만 참여해 주세요. 이름과 연락처는 묻지 않고, 답은 클래식 공연을 추천하는 서비스를 만드는 데 써요. 데이터는 10MB쯤 들어요.${TEST?" 지금은 미리보기라 답이 저장되지 않아요.":""}</p>
+  <div class="slits" aria-hidden="true">${Object.entries(TYPES).map(([k,t])=>`<i style="background-image:url(${art(k)});background-position:${t.pos}"></i>`).join("")}</div><p class="mute s" style="margin-top:8px">이 열한 점의 그림 중 하나가 결과로 나와요.</p>${privacy()}${credits()}</div></div>`,1);
+  const L=$(".lead1"),fit=()=>L.isConnected&&L.parentElement.style.setProperty("--lead",L.offsetHeight+"px");fit();new ResizeObserver(fit).observe(L);
+  if(!mid)fresh(1,uid(),[],SETS[Math.floor(Math.random()*4)],fr);
+  load("check");load(S.seq[S.i].id);
+  $("#go").onclick=()=>tune(mid);
+}
+function fresh(round,pid,rows,st,fr,me){
+  const rot=Math.floor(Math.random()*12), seq=mix(CLIPS.filter(c=>c.sets.includes(st)&&!rows.some(r=>r.clip===c.id)).map((c,i)=>({id:c.id,pair:mix(PAIRS[(rot+i)%12])})));
+  const q=seq.findIndex(x=>clipOf(x.id).exp[0]<=2); if(q>0)[seq[0],seq[q]]=[seq[q],seq[0]]; // 첫 곡은 잔잔한 것으로
+  S={v:V,pid,round,set:st,rows,fr:fr||null,me:me||null,i:0,t0:Date.now(),seq,log:[],again:get("cct_seen")&&!rows.length||round>1&&D?.again?1:0};
+}
+const begun=()=>{S.t0=Date.now();save();send("start",[{mobile:/Mobi|Android/.test(navigator.userAgent)?1:0,friend:S.fr?1:0}])};
+
+function tune(mid){
+  show(`<div class="stage"><div class="w top"><div class="bar"><span>소리 맞추기</span><button id="pp">멈춤</button></div></div>${STR}<div class="w ask in"><div class="q"><h2>이어폰을 끼고<br>음량을 맞춰 주세요.</h2><p>편안하게 들리면 돼요. 갑자기 커지는 곡도 있으니 너무 크게 틀지는 마세요. 아는 곡이 나와도 지금 들리는 부분만 듣고 골라 주세요.</p></div><button class="cta stay2" id="ok">음량을 맞췄어요</button></div></div>`,1);
+  const pp=$("#pp"), paint=()=>label(pp);
+  au.onplay=au.onpause=au.onwaiting=au.onplaying=au.oncanplay=paint; start("check").catch(paint); strings({});
+  pp.onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
+  $("#ok").onclick=()=>{if(!mid)begun();clip()};
+}
+function clip(){
+  if(S.i>=S.seq.length)return S.me?finish():ending(0);
+  const st=S.seq[S.i], c=clipOf(st.id), steps=[{id:"like",q:"지금 이 곡, 끌리나요?",a:LIKE},...st.pair.map(i=>AX[i])], ans={}, n=S.i+1;
+  let heard=0,last=null,k=0,at=0,when=0; const took={};
+  show(`<div class="stage"><div class="w top"><div class="bar"><span>${n} / ${S.seq.length}</span><button id="pp">멈춤</button></div><div class="ticks">${S.seq.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div></div>${STR}<div class="w ask" id="ask" aria-live="polite"></div></div>`,1);
+  const pp=$("#pp"), paint=()=>label(pp);
+  au.onplay=au.onpause=au.onwaiting=au.onplaying=au.oncanplay=paint; au.ontimeupdate=()=>{const t=au.currentTime;if(last!==null&&t>last&&t-last<2)heard+=t-last;last=t};
+  start(c.id).catch(paint); strings(c); pp.onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
+  if(S.seq[n])load(S.seq[n].id);
+  const ask=()=>{const s=steps[k], A=$("#ask"); at=Date.now(); turned=performance.now(); A.classList.remove("in"); void A.offsetWidth; A.classList.add("in"); scrollTo(0,0);
+    if(!s){when||=heard; const F=FLOW[c.rec]; // 마지막 질문에 답할 때까지 들은 시간
+      A.innerHTML=`<div class="q heard"><p class="mute">${esc(c.composer)}</p><h2>${esc(c.title)}</h2>${flow(c)}<p class="cap">${mm(F.len)} 가운데 붉은 부분을 들었어요.</p><p class="fact">${esc(c.fact)}</p></div><div class="stay"><div class="two"><button class="cta" data-n="0">처음 들어요</button><button class="cta" data-n="1">들어 봤어요</button></div><button class="back">이전</button></div>`;
+      A.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>done(+b.dataset.n))}
+    else{A.innerHTML=`<div class="q"><h2>${s.q}</h2>${n===1&&!k&&S.round===1?`<p class="mute" style="margin:-8px 0 14px">정답은 없어요. 느낌대로 고르면 돼요.</p>`:""}</div><div><div class="op">${s.a.map((t,i)=>`<button data-v="${i+1}" aria-pressed="${ans[s.id]===i+1}">${t}</button>`).join("")}</div><button class="back" ${k?"":"disabled"}>이전</button></div>`;
+      let lock=0; A.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(lock++)return;spent(s.id);ans[s.id]=+b.dataset.v;A.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(()=>{k++;ask()},still?0:200)})}
+    const bk=A.querySelector(".back"); if(bk)bk.onclick=()=>{if(s)spent(s.id);k--;ask()}};
+  const spent=id=>took[id]=(took[id]||0)+(Date.now()-at)/1000; // 그 질문에 머문 시간(초)
+  const done=known=>{
+    S.rows.push({clip:c.id,like:ans.like,known});
+    const d=x=>Math.round((x||0)*10)/10, base={pos:n,clip:c.id,listen:d(when)};
+    (S.log??=[]).push({l:when,t:steps.reduce((x,s)=>x+(took[s.id]||0),0),a:steps.map(s=>ans[s.id])});
+    send("clip",Object.entries({...ans,known}).map(([q,a])=>({...base,q,a,sec:d(took[q])})));
+    S.i++;save();clip()};
+  ask();
+}
+function ending(k){
+  au.onplay=au.onpause=au.onwaiting=au.onplaying=au.oncanplay=au.ontimeupdate=null; S.me??={};
+  if(!ENDQ[k])return finish();
+  const [id,q,a]=ENDQ[k], many=id==="wish", on=new Set();
+  show(`<div class="stage"><div class="w top"><div class="bar"><span>마지막으로 네 가지만</span><span class="mute">${k+1} / 4</span></div></div><div class="w ask in end"><div class="q"><h2>${q}</h2>${many?`<p class="mute" style="margin:-8px 0 14px">여러 개 골라도 돼요.</p>`:""}</div><div><div class="op ${many||a.length>5?"c2":""}">${a.map((t,i)=>`<button data-v="${i+1}" aria-pressed="false">${t}</button>`).join("")}</div>${many?`<div class="stay" style="margin-top:0"><button class="cta" id="go" disabled>다음</button></div>`:""}</div></div></div>`,1);
+  const B=[...app.querySelectorAll("[data-v]")]; let lock=0;
+  B.forEach(b=>b.onclick=()=>{const v=+b.dataset.v;
+    if(many){if(on.has(v))on.delete(v);else{if(v===10)on.clear();else on.delete(10);on.add(v)}B.forEach(x=>x.setAttribute("aria-pressed",on.has(+x.dataset.v)));$("#go").disabled=!on.size;return}
+    if(lock++)return;b.setAttribute("aria-pressed",true);S.me[id]=v;setTimeout(()=>ending(k+1),still?0:200)});
+  if(many)$("#go").onclick=()=>{S.me.wish=[...on];ending(k+1)};
+}
+/* 표본 판정: 세 질문을 6초(한 문항 2초) 안에 끝냈거나 음악을 5초도 안 들은 곡을 '건성'으로 세요.
+   건성인 곡이 3분의 1 이상이거나 같은 번호가 85%를 넘으면 시트에 제외로 적어요. 기준은 setup/analyze.py 와 같아요 */
+function judge(L){
+  const hasty=L.filter(x=>x.t<6||x.l<5).length, a=L.flatMap(x=>x.a), top=Math.max(...a.map(v=>a.filter(w=>w===v).length))/a.length;
+  return {hasty,use:hasty*3>=L.length?2:top>.85?3:1};
+}
+function finish(){
+  const r=profile(S.rows);
+  send("result",[{type:r.type,...Object.fromEntries(AX.map((a,i)=>[a.id,r.b[i]])),freq:S.me.freq,concert:S.me.concert,age:S.me.age,wish:(S.me.wish||[]).join(" "),minutes:Math.round((Date.now()-S.t0)/6000)/10,...judge(S.log||[]),...(S.again?{use:4}:{})}]); // 같은 기기에서 다시 한 참여는 표본에서 빼요
+  set("cct_seen",1);
+  D={v:V,again:S.again,...r,rows:S.rows,me:S.me,pid:S.pid,fr:S.fr,sets:[...new Set([...(S.round>1&&D?.sets||[]),S.set])]};
+  set("cct_done",D);S=null;save();new Image().src=art(D.type);
+  if(still)return result();
+  show(`<div class="dim"><h2>이제 객석에 불을 켤게요.</h2></div>`,1); setTimeout(result,1700);
+}
+
+/* 취향 계산: 내 평균보다 더 끌린 대목과 덜 끌린 대목이 다섯 축에서 어떻게 다른지 봐요 (ridge 회귀) */
+const at=c=>AX.map((a,i)=>((MEANS[c.id]?.[a.id]??c.exp[i])-3)/1.35);
+function solve(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[p][i]))p=k;[M[i],M[p]]=[M[p],M[i]];for(let k=0;k<n;k++)if(k!==i){const f=M[k][i]/M[i][i];for(let j=i;j<=n;j++)M[k][j]-=f*M[i][j]}}return M.map((r,i)=>r[n]/r[i])}
+const mean=l=>l.length?l.reduce((s,r)=>s+r.like,0)/l.length:null;
+function profile(R){
+  const X=R.map(r=>at(clipOf(r.clip))),n=R.length,my=mean(R),mx=AX.map((_,k)=>X.reduce((s,x)=>s+x[k],0)/n),lam=4;
+  const A=AX.map((_,i)=>AX.map((_,j)=>X.reduce((s,x)=>s+(x[i]-mx[i])*(x[j]-mx[j]),0)+(i===j?lam:0))),v=AX.map((_,i)=>X.reduce((s,x,k)=>s+(x[i]-mx[i])*(R[k].like-my),0));
+  const b=solve(A,v).map(x=>Math.round(x*100)/100), pr=c=>at(c).reduce((s,x,k)=>s+(x-mx[k])*b[k],0);
+  const heard=new Set(R.map(r=>piece(clipOf(r.clip)))), P=new Set(), un=CLIPS.filter(c=>!heard.has(piece(c))).map(c=>[c,typeOf(b)==="all"?c.exp[2]+c.exp[1]/2:pr(c)]).sort((p,q)=>q[1]-p[1]).map(x=>x[0]).filter(c=>!P.has(piece(c))&&P.add(piece(c))), pick=[], G=new Set();
+  for(const c of un)if(pick.length<3&&!G.has(c.genre)){pick.push(c.id);G.add(c.genre)}
+  const near=un.slice(4,Math.max(5,Math.ceil(un.length*.55))), edge=near.find(c=>!G.has(c.genre))||near.find(c=>!pick.includes(c.id));
+  const k=mean(R.filter(r=>r.known)), u=mean(R.filter(r=>!r.known));
+  return {type:typeOf(b),b,pick,edge:edge?.id||null,fam:k===null||u===null?0:Math.round((u-k)*10)/10,n};
+}
+const why=(c,b)=>{const x=at(c),m=AX.map((a,i)=>[a,x[i]*b[i],x[i]]).filter(t=>t[1]>.05).sort((p,q)=>q[1]-p[1]).slice(0,2).map(t=>t[2]>0?t[0].hi:t[0].lo);return m.length?`${where(c)}의 ${m.join(", ")} 부분이 취향에 가까워요.`:`${where(c)}부터 들어 보세요.`};
+const alike=(a,b)=>{const n=v=>Math.hypot(...v);return n(a)<.1||n(b)<.1?70:Math.max(4,Math.min(99,Math.round(50+50*a.reduce((s,x,i)=>s+x*b[i],0)/(n(a)*n(b)))))};
+function together(a,b){const s=a.map((x,i)=>[i,x*b[i]]).sort((p,q)=>q[1]-p[1]), g=s[0], h=s[4], w=(i,v)=>v>0?AX[i].hi:AX[i].lo;
+  return (g[1]>.02?`둘 다 ${w(g[0],a[g[0]])} 음악에 끌려요. `:"")+(h[1]<-.02?`${w(h[0],a[h[0]])} 음악은 나만, ${w(h[0],b[h[0]])} 음악은 친구만 좋아해요.`:"크게 다른 점은 없어요.")}
+const typeText=r=>{const T=TYPES[r.type];return r.type==="all"&&mean(r.rows)<3.4?{...T,lead:"어느 한쪽으로 치우치지 않는 타입이에요.",text:"오늘 들은 곡들 사이에서는 좋고 싫음이 크게 갈리지 않았어요. 몇 곡 더 들으면 끌리는 쪽이 드러날 수 있어요."}:T};
+const nm=c=>`${c.composer}의 ${c.title}`;
+function mine(r){ // 실제로 고른 답에서 뽑은 한 문단
+  const s=r.rows.slice(-12).sort((a,b)=>b.like-a.like), hi=s[0], lo=s[s.length-1];
+  let t=hi.like-lo.like>=2?`오늘 들은 것 중에는 ${esc(nm(clipOf(hi.clip)))}에 가장 끌렸고, ${esc(nm(clipOf(lo.clip)))}에는 마음이 덜 갔어요.`:"오늘 들은 음악에는 대체로 비슷한 점수를 줬어요.";
+  if(r.fam>=.3)t+=" 아는 곡보다 처음 듣는 곡에 점수를 더 줬으니, 낯선 프로그램도 겁낼 필요 없어요.";
+  if(r.fam<=-.3)t+=" 처음 듣는 곡보다 아는 곡에 점수를 더 줬으니, 익숙한 곡이 하나쯤 있는 공연이 좋아요.";
+  return t;
+}
+const song=(c,t)=>`<a class="song" href="${yt(c)}" target="_blank" rel="noopener"><b>${esc(c.composer)}, ${esc(c.title)}</b>${flow(c)}<p>${esc(t)}</p><em>유튜브에서 듣기</em></a>`;
+function result(back){
+  quiet(); const r=D,T=typeText(r), left=SETS.filter(s=>!r.sets.includes(s)), big=Math.max(.5,...r.b.map(Math.abs)), fr=friend()||r.fr, dot=(v,c)=>`<s class="${c}" style="left:${50+Math.max(-1,Math.min(1,v/big))*48}%"></s>`;
+  const url=(CFG.url||location.href.split(/[?#]/)[0])+"#f-"+r.type+"-"+code(r.b);
+  show(`<div class="res"><figure><img class="pic" src="${art(r.type)}" alt="${esc(T.art)}" style="object-position:${T.pos}"><figcaption class="w">${esc(T.art)}<br>${esc(T.note)}</figcaption></figure><div class="w">
+  ${back?`<p class="note">${r.linked&&!get("cct_done")?"링크에 담긴 결과예요.":"지난번 결과예요. 다시 하지 않아도 여기서 볼 수 있어요."}</p>`:""}<div class="name"><p class="mute">나의 클래식 취향</p><h1>${T.name}</h1><p class="g"><i>${T.org}</i>${T.gloss}</p><p class="lead">${T.lead}</p><p>${T.text}</p><p style="margin-top:14px">${mine(r)}</p></div>
+  ${fr?`<section><h2>친구(${TYPES[fr.t].name})와 나</h2><p class="big">${alike(r.b,fr.b)}%</p><p style="margin-top:12px">취향이 이만큼 닮았어요. ${together(r.b,fr.b)}</p></section>`:""}
+  <section><h2>끌리는 쪽</h2><div class="ax">${AX.map((a,i)=>{const v=r.b[i],w=Math.abs(v)/big;return `<div><span>${v<0&&w>.25?`<b>${a.lo}</b>`:a.lo}</span><span>${v>0&&w>.25?`<b>${a.hi}</b>`:a.hi}</span><u>${fr?dot(fr.b[i],"fr"):""}${dot(v,"")}</u></div>`}).join("")}</div><p class="mute s" style="margin-top:14px">${fr?"붉은 점이 나, 빈 점이 친구예요. ":""}${r.n}곡을 듣고 고른 답으로 그렸어요. 재미로 봐 주세요.</p></section>
+  <section class="acts"><button class="cta" id="share">친구에게 보내고 취향 비교하기</button><div class="two"><button class="sub" id="img">이미지 저장</button><button class="sub" id="keep">결과 링크 복사</button></div><p class="mute s" id="msg" role="status"></p><div id="out"></div></section>
+  ${r.linked?"":`<section id="fb" style="padding-top:40px"></section>`}
+  <section style="padding-top:34px"><h2>먼저 가 볼 만한 공연</h2><p class="go">${T.go}</p><p>${T.why}</p></section>
+  <section><h2>이어서 들어 볼 곡</h2><p class="mute" style="margin-bottom:16px">한 곡 안에서도 분위기는 계속 바뀌어요. 붉은 부분이 취향에 가까운 부분이에요.</p>${r.pick.map(id=>song(clipOf(id),why(clipOf(id),r.b))).join("")}${r.edge?song(clipOf(r.edge),"평소라면 고르지 않았을 곡이에요."):""}</section>
+  ${T.foe?`<section><h2>정반대 취향</h2><div class="foe"><img src="${art(T.foe)}" alt="${esc(TYPES[T.foe].art)}" loading="lazy" style="object-position:${TYPES[T.foe].pos}"><div><h3>${TYPES[T.foe].name}</h3><p>${TYPES[T.foe].gloss}</p></div></div></section>`:""}
+  <section><details><summary>오늘 들은 음악 다시 듣기</summary><div>${r.rows.slice().sort((a,b)=>b.like-a.like).map(x=>song(clipOf(x.clip),"내 답: "+LIKE[x.like-1])).join("")}</div></details>
+  <details><summary>결과는 어떻게 정했나요?</summary><div><p>곡마다 고른 끌리는 정도를 내 평균과 견줬어요. 평균보다 더 끌린 곡에는 많고 덜 끌린 곡에는 적었던 느낌을 다섯 가지에서 찾고, 그중 가장 뚜렷한 하나로 타입을 정했어요.</p><p>점수나 정답이 아니라 오늘 들은 곡에서 나온 경향이에요. 다른 곡을 들으면 조금 달라질 수 있어요.</p></div></details>
+  <details><summary>열한 가지 결과 모두 보기</summary><div class="all">${Object.entries(TYPES).map(([k,t])=>`<div class="${k===r.type?"mine":""}"><img src="${art(k)}" alt="" loading="lazy" style="object-position:${t.pos}">${t.name}</div>`).join("")}</div></details>${credits()}</section>
+  <div class="foot acts">${left.length?`<button class="sub" id="more">몇 곡 더 듣고 정확도 높이기</button>`:""}<button class="sub" id="re">처음부터 다시 하기</button><p class="mute s">답은 취향에 맞는 클래식 공연을 추천하는 데 쓸게요. 고마워요. 참여 번호는 p${r.pid.slice(0,8)}예요.${TEST?" 지금은 미리보기라 저장되지 않았어요.":""}</p>${privacy()}</div></div></div>`);
+  $("#share").onclick=async()=>{const text=`내 클래식 취향은 ‘${T.name}’(${T.gloss})이래. 너는 뭐가 나올까?`;
+    try{if(navigator.share){await navigator.share({title:"클래식 취향 테스트",text,url});return}}catch(e){if(e.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(text+" "+url);$("#msg").textContent="링크를 복사했어요. 친구가 이 링크로 테스트하면 두 사람의 취향이 얼마나 닮았는지 나와요."}catch(e){$("#msg").textContent=text+" "+url}};
+  $("#keep").onclick=async()=>{const u=(CFG.url||location.href.split(/[?#]/)[0])+pack(r),m=$("#msg");
+    try{await navigator.clipboard.writeText(u);m.textContent="링크를 복사했어요. 나에게 보내 두면 다른 기기에서도 이 결과를 바로 볼 수 있어요."}catch(e){m.innerHTML=`이 링크를 복사해 두세요.<br><a href="${esc(u)}">${esc(u)}</a>`}};
+  const again=(round,pid,rows,st,me)=>{fresh(round,pid,rows,st,r.fr,me);begun();clip()};
+  if($("#more"))$("#more").onclick=()=>again(r.sets.length+1,r.pid,r.rows,left[Math.floor(Math.random()*left.length)],r.me);
+  $("#re").onclick=()=>{set("cct_done",null);D=null;S=null;save();home()};
+  $("#img").onclick=card; if($("#fb"))rate(r);
+}
+/* 결과가 맞는지, 불편한 점이 있었는지. 누르지 않아도 돼요. 글로 쓰는 칸은 두지 않아요 */
+const FIT=["잘 맞아요","반쯤 맞아요","안 맞아요"], BAD=["소리가 이상한 곡","헷갈리는 질문","작은 글씨","긴 시간","없었어요"];
+function rate(r){
+  const B=$("#fb"), sent=r.fit, post=o=>{if(TEST)return;Q.push({v:V,pid:r.pid,set:r.sets[r.sets.length-1],round:r.sets.length+(r.again?10:0),kind:"feedback",rows:[o]});set("cct_q",Q);flush()}, keep=()=>{D=r;set("cct_done",r)};
+  if(!sent){B.innerHTML=`<h2>이 결과, 나와 맞나요?</h2><div class="op">${FIT.map((t,i)=>`<button data-f="${i+1}">${t}</button>`).join("")}</div>`;
+    B.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{r.fit=+b.dataset.f;keep();post({fit:r.fit});rate(r)});return}
+  if(r.bad){B.innerHTML=`<p class="mute">의견 고마워요. 다음 사람이 더 편하게 할 수 있게 고칠게요.</p>`;return}
+  const on=new Set();B.innerHTML=`<h2>불편한 점이 있었나요?</h2><div class="op c2">${BAD.map((t,i)=>`<button data-b="${i+1}" aria-pressed="false">${t}</button>`).join("")}</div><button class="sub" id="bs" disabled style="margin-top:14px">의견 보내기</button>`;
+  const bs=$("#bs"), A=[...B.querySelectorAll("[data-b]")];
+  A.forEach(b=>b.onclick=()=>{const v=+b.dataset.b;if(on.has(v))on.delete(v);else{if(v===5)on.clear();else on.delete(5);on.add(v)}A.forEach(x=>x.setAttribute("aria-pressed",on.has(+x.dataset.b)));bs.disabled=!on.size});
+  bs.onclick=()=>{r.bad=[...on].join(" ");keep();post({bad:r.bad});rate(r)};
+}
+async function card(){
+  const T=typeText(D), F='Site,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif'; $("#msg").textContent="이미지를 만들고 있어요.";
+  await Promise.all([700,400].map(w=>document.fonts.load(`${w} 60px Site`,T.name+T.gloss+T.art+"나의클래식취향테스트"))).catch(()=>{});
+  const p=new Image(); await new Promise(ok=>{p.onload=p.onerror=ok;p.src=art(D.type)});
+  const c=document.createElement("canvas");c.width=1080;c.height=1440;const g=c.getContext("2d");g.fillStyle="#131110";g.fillRect(0,0,1080,1440);
+  if(p.naturalWidth){const H=1010,k=Math.max(1080/p.naturalWidth,H/p.naturalHeight),w=1080/k,h=H/k,[px,py]=T.pos.split(" ").map(v=>parseFloat(v)/100);g.drawImage(p,(p.naturalWidth-w)*px,(p.naturalHeight-h)*py,w,h,0,0,1080,H)}
+  g.fillStyle="#f1ebe2";try{g.letterSpacing="-1px"}catch(e){}g.font="400 34px "+F;g.fillText("나의 클래식 취향",64,1092);
+  try{g.letterSpacing="-6px"}catch(e){}let z=136;do g.font=`700 ${z-=4}px `+F;while(g.measureText(T.name).width>940);g.fillText(T.name,58,1218);
+  try{g.letterSpacing="-1px"}catch(e){}g.font="400 40px "+F;g.fillText(T.gloss,64,1288);
+  g.fillStyle="#a59c93";g.font="400 26px "+F;g.fillText((CFG.url||"클래식 취향 테스트").replace(/^https?:\/\//,""),64,1386);
+  const im=new Image();im.alt=`결과 이미지: ${T.name}`;im.onload=()=>im.scrollIntoView({block:"center"});im.src=c.toDataURL("image/jpeg",.92);$("#out").replaceChildren(im);
+  const ph=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&innerWidth<1100, file=await new Promise(ok=>c.toBlob(b=>ok(b&&new File([b],"클래식 취향.jpg",{type:"image/jpeg"})),"image/jpeg",.92));
+  $("#msg").textContent=ph?"아래 이미지를 길게 눌러 저장하세요.":"아래 이미지를 오른쪽 클릭해서 저장하세요.";
+  if(ph&&file&&navigator.canShare?.({files:[file]})){const b=document.createElement("button");b.className="sub";b.style.marginTop="10px";b.textContent="사진 앱이나 메신저로 보내기";b.onclick=()=>navigator.share({files:[file]}).catch(()=>{});$("#out").append(b)}
+}
+let away=0;
+/* 화면이 바뀌고 0.35초 안에 들어온 누름과, 같은 단추를 0.35초 안에 다시 누른 것은 두 번 눌린 것으로 보고 넘겨요 */
+let hit=null,hitAt=-999;
+addEventListener("click",e=>{const b=e.target.closest?.(".op button,.cta,.back");if(!b)return;const t=performance.now();if(t-turned<350||b===hit&&t-hitAt<350){e.stopPropagation();e.preventDefault();return}hit=b;hitAt=t},true);
+addEventListener("hashchange",()=>{if(!S||!S.rows.length||/^#r-/.test(location.hash))home()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){away=!au.paused;au.pause()}else if(away){away=0;if($("#pp"))au.play().catch(()=>{})}}); // 전화가 오거나 다른 앱으로 가면 멈춰요
+flush();home();
+}
+</script>
+</body>
+</html>
